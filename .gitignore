@@ -1,0 +1,14 @@
+# Ignore Python virtual environments
+.venv/
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+
+# Ignore dataset folders (optional, uncomment if needed)
+# chestxray14_test/
+# BraTS2020/
+# HAM10000/
+
+# Ignore Jupyter notebook checkpoints
+.ipynb_checkpoints/
