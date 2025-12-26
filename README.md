@@ -2,22 +2,47 @@
 
 Projet de diagnostic médical multi-tâches basé sur Vision Transformer (ViT) et Visual Prompt Learning.
 
-## Structure des modules
-- `data_loader.py` : Téléchargement, prétraitement et DataLoader PyTorch pour chaque dataset.
-- `vit_model.py` : Modèle ViT-B/16 pré-entraîné, prompts visuels et têtes de classification/segmentation.
-- `training.py` : Boucle d'entraînement multi-tâches avec mini-batch streaming.
-- `evaluation.py` : Prédiction, calcul d'accuracy et génération d'attention maps.
-- `utils.py` : Fonctions utilitaires (affichage, visualisation, sauvegarde).
+
+## Nouvelle architecture modulaire
+
+### data/
+- `download_datasets.py` : Scripts de téléchargement des datasets
+- `chestxray_loader.py` : DataLoader ChestX-ray14
+- `brats_loader.py` : DataLoader BraTS2020
+- `ham10000_loader.py` : DataLoader HAM10000
+
+### models/
+- `vit_backbone.py` : ViT pré-entraîné
+- `visual_prompt.py` : Implémentation des prompts visuels
+- `multi_task_head.py` : Têtes de classification/segmentation
+- `adapter_layers.py` : Adapters (baseline)
+
+### training/
+- `train_baseline.py` : Fine-tuning complet
+- `train_prompt.py` : Prompt learning
+- `train_adapter.py` : Adapters
+
+### evaluation/
+- `metrics.py` : AUC, F1, etc.
+- `interpretability.py` : Attention maps, Grad-CAM
+
+### experiments/
+- `compare_methods.py` : Comparaison des méthodes
+
+### notebooks/
+- `01_data_exploration.ipynb`, `02_baseline_results.ipynb`, `03_prompt_analysis.ipynb`
+
 
 ## Exécution indépendante
 Chaque module peut être testé séparément :
-- Lancer `data_loader.py` pour tester le téléchargement et le DataLoader.
-- Lancer `vit_model.py` pour vérifier le forward pass et les prompts.
-- Lancer `training.py` pour entraîner sur un mini-batch.
-- Lancer `evaluation.py` pour prédire et visualiser une attention map.
+- Lancer les scripts du dossier `data/` pour tester le téléchargement et les DataLoaders.
+- Lancer les modules du dossier `models/` pour vérifier le forward pass et les prompts.
+- Lancer les scripts du dossier `training/` pour entraîner sur un mini-batch.
+- Lancer les scripts du dossier `evaluation/` pour prédire et visualiser une attention map.
+
 
 ## Visualisation
-Les fonctions de `utils.py` permettent d'afficher les images et les attention maps.
+Les fonctions de visualisation sont dans `evaluation/interpretability.py`.
 
 ## Dépendances
 - Python >= 3.8
